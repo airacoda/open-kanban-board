@@ -1,0 +1,23 @@
+/* theme: midnight | Midnight | dark */
+/* Calm dark theme, the default when the device prefers dark. Red = owner needed now, amber = at risk, teal dot = ok. The accent is never a status. */
+:root,:root[data-theme="midnight"]{
+  color-scheme:dark;
+  --bg:#041824; --bg-2:#020E16; --panel:#0B2636; --panel-2:#10303F; --input:rgba(234,243,250,.05);
+  --fg:#EAF3FA; --fg-2:#A9BED0; --fg-3:#7F9AB1;
+  --hairline:rgba(234,243,250,.12); --border:#17364A; --border-strong:#24506B;
+  --accent:#4C9BFF; --accent-text:#6CC4FF; --accent-soft:rgba(76,155,255,.14); --accent-border:rgba(76,155,255,.42); --accent-glow:rgba(76,155,255,.40);
+  --status-now:#EF4444; --status-now-text:#FCA5A5; --status-now-soft:rgba(239,68,68,.12); --status-now-border:rgba(239,68,68,.45);
+  --status-risk:#FBBF24; --status-risk-text:#FCD34D; --status-risk-soft:rgba(251,191,36,.10); --status-risk-border:rgba(251,191,36,.40);
+  --status-neutral:#A9BED0; --status-neutral-text:#A9BED0; --status-neutral-soft:rgba(234,243,250,.05); --status-neutral-border:rgba(234,243,250,.12);
+  --status-ok:#2DD4C8; --status-ok-text:#2DD4C8;
+  --seat-working:#6CC4FF; --seat-idle:#7F9AB1; --seat-blocked:var(--status-risk);
+  --chart-1:#4C9BFF; --chart-line:#6CC4FF; --chart-area:rgba(108,196,255,.14); --chart-ideal:#7F9AB1; --chart-grid:rgba(234,243,250,.06); --chart-axis-text:#7F9AB1;
+  --meter-track:#10303F; --meter-fill:#4C9BFF;
+  --shadow-xs:0 1px 1px rgba(0,0,0,.30);
+  --focus-ring:0 0 0 3px rgba(76,155,255,.55); --glow-primary:0 0 24px rgba(76,155,255,.40);
+  --pattern-dot-grid:radial-gradient(rgba(76,155,255,.03) 1px,transparent 1px); --pattern-dot-grid-size:24px 24px;
+  --stem:#EAF3FA; --primary:#4C9BFF; --on-accent:#041824;
+  /* compat names for the legacy fragments inside the accordions */
+  --ground:var(--bg); --ink:var(--fg); --muted:var(--fg-2); --soft:var(--fg-3); --line:var(--border); --card:var(--panel);
+  --ok:var(--status-ok-text); --part:var(--status-risk-text); --no:var(--status-risk-text); --teal:var(--accent); --claret:var(--chart-line);
+}

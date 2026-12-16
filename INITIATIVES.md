@@ -1,7 +1,7 @@
 # INITIATIVES row
 
 Every board shows the owner's roadmap on top of everything else. This file is the standard for that row. Brand excepted, every board builds it the same way.
-Reference code: `source/initiatives_ref.py` (renderer, hourly history), `source/initiatives.css` (layout, theme variables only), sample page `design/initiatives-row-mockup-sample.html` (invented data, rebuild with `python3 -I source/make_sample.py`).
+Reference code: `source/initiatives_ref.py` (renderer, hourly history), `source/initiatives.css` (layout, theme variables only), sample page `design/initiatives-sample.html` (invented data, rebuild with `python3 -I source/build_sample_initiatives.py`).
 
 ## 1. Where it sits
 

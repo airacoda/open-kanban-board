@@ -1,11 +1,12 @@
 #!/usr/bin/python3 -I
-"""Builds design/questions-keys-sample.html: Open Kanban board (questions inside initiatives, Do first, focus pages, Keys tile) with
-invented sample data (a fictional company). Run: python3 -I source/make_sample_v12.py"""
+"""Builds design/board-sample.html: Open Kanban board (questions inside initiatives, Do first, focus pages, Keys tile) with
+invented sample data (a fictional company). Run: python3 -I source/build_sample_board.py"""
 import html, os, sys
 from datetime import datetime, timedelta, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import initiatives_ref as IR
+import theme_ref as THEME
 import inbox_ref as INBOX
 import keys_ref as KEYS
 
@@ -75,7 +76,7 @@ QS = [
 
 keysspec = [
     {"id": "team", "name": "Team key", "who": "every build seat", "lines": [{"at": 90, "what": "last 10% is held back, seats move to the owner's plan", "owner": False, "label": "90% ceiling"}], "source": "the sample reading"},
-    {"id": "owner", "name": "Owner's own plan", "who": "the owner and his assistants", "lines": [{"at": 80, "what": "all stop, your call", "owner": True, "label": "your 80% line"}], "source": "the sample reading"},
+    {"id": "owner", "name": "Owner's own plan", "who": "the owner and their assistants", "lines": [{"at": 80, "what": "all stop, your call", "owner": True, "label": "your 80% line"}], "source": "the sample reading"},
 ]
 
 
@@ -96,14 +97,15 @@ inbox_html, G = INBOX.inbox(D, kit, kit["collect"])
 nq = len(QS)
 tiles = (f'<nav class="tiles" aria-label="Summary"><a class="tile s2 t-wait now" href="#inbox"><div class="eb">Waiting on you</div><div class="num hero mono">{nq}</div>'
          f'<div class="row"><div class="ctx">questions<br>{len(G["first"])} in Do first</div>{pill("Needs you", "now", "")}</div></a>{KEYS.tile(Ks, esc)}</nav>')
-css = "\n".join(open(os.path.join(HERE, f)).read() for f in ("theme-sample.css", "board.css", "initiatives.css", "inbox.css"))
+css = THEME.css() + "\n" + "\n".join(open(os.path.join(HERE, f)).read() for f in ("board.css", "initiatives.css", "inbox.css"))
 js = open(os.path.join(HERE, "board.js")).read()
-page = (f'<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex">'
-        f'<title>Open Kanban board: questions in initiatives and Keys tile, sample data</title><style>{css}</style></head><body><div class="page">'
+page = (f'<!doctype html><html lang="en" data-theme="midnight"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex">'
+        f'<title>Open Kanban board: questions in initiatives and Keys tile, sample data</title><style>{css}</style></head><body>'
+        f'<div class="topbar"><span class="nm">Acme board</span><a class="redc mono" href="#inbox" aria-label="{nq} questions waiting on you">{nq}</a>{THEME.switcher()}</div><div class="page">'
         f'<header class="top"><div class="lock"><div><div class="eb">Sample team board</div><div class="nm">Acme (sample data)</div></div></div>'
-        f'<div class="meta"><span class="rt mono">Read 12:00 AST</span><div class="seg"><button class="btn" data-theme-btn="dark">Dark</button><button class="btn" data-theme-btn="light">Light</button></div></div></header>'
+        f'<div class="meta"><span class="rt mono">Read 12:00 AST</span>{THEME.switcher()}</div></header>'
         f'<p class="caption">All names and numbers on this page are invented sample data.</p>'
         f'{tiles}{inbox_html}<div class="label-d">Details</div><div class="acc">{sec}</div></div><script>{js}</script></body></html>')
-out = os.path.join(HERE, "..", "design", "questions-keys-sample.html")
+out = os.path.join(HERE, "..", "design", "board-sample.html")
 open(out, "w").write(page)
 print("wrote", os.path.normpath(out), len(page))

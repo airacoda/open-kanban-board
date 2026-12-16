@@ -6,7 +6,7 @@ Question dict:
   id (anchor), text (plain English), initiative (rank int, or None when tied to none), untaggedWhy (why it is tied to none, optional),
   blocks (one plain line: what it holds up), holdsRelease (bool: holds a release or production), pinned (bool: owner said "do first"),
   section ("decisions" or "blocks": a question that blocks nothing can wait), asked (aware datetime), askedBy (seat name),
-  forOwner (bool: it needs the owner himself), pos (the PM's own order, ties keep it), kind ("yes_no" | "do" | "choice" | "words", for phase 2).
+  forOwner (bool: it needs the owner in person), pos (the PM's own order, ties keep it), kind ("yes_no" | "do" | "choice" | "words", for phase 2).
 Phase 1 shows no answer buttons. The page says where to answer for now (inbox_ref.ANSWER_NOTE)."""
 import re
 
@@ -89,6 +89,6 @@ def top(qs, n=2):
 
 
 def needs_badge(qs):
-    """-> (count, tone). Red ('now') only when at least one question needs the owner himself."""
+    """-> (count, tone). Red ('now') only when at least one question needs the owner in person."""
     n = len(qs)
     return n, ("now" if any(q.get("forOwner") for q in qs) else "")

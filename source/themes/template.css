@@ -1,0 +1,26 @@
+/* theme: my-theme | My theme | dark */
+/* Start your own skin: copy this file to source/themes/<id>.css, change the header line above
+   (id | label shown in the switcher | light or dark), change the selector below to the same id, and set the values.
+   Rules every theme keeps (STANDARD.md section 2): --status-now is red and means "owner, now" only; --status-risk is amber;
+   the accent is never a status; text passes WCAG AA on --bg and --panel. See docs/THEMING.md for every token.
+   This file is skipped by the switcher until you copy and rename it. */
+:root[data-theme="my-theme"]{
+  color-scheme:dark;
+  --bg:#101418; --bg-2:#0A0D10; --panel:#182027; --panel-2:#1F2932; --input:rgba(255,255,255,.05);
+  --fg:#F2F5F7; --fg-2:#B4C0CA; --fg-3:#8796A3;
+  --hairline:rgba(255,255,255,.12); --border:#26323C; --border-strong:#3A4955;
+  --accent:#8B7CFF; --accent-text:#B3A9FF; --accent-soft:rgba(139,124,255,.14); --accent-border:rgba(139,124,255,.45); --accent-glow:rgba(139,124,255,.40);
+  --status-now:#EF4444; --status-now-text:#FCA5A5; --status-now-soft:rgba(239,68,68,.12); --status-now-border:rgba(239,68,68,.45);
+  --status-risk:#FBBF24; --status-risk-text:#FCD34D; --status-risk-soft:rgba(251,191,36,.10); --status-risk-border:rgba(251,191,36,.40);
+  --status-neutral:#B4C0CA; --status-neutral-text:#B4C0CA; --status-neutral-soft:rgba(255,255,255,.05); --status-neutral-border:rgba(255,255,255,.12);
+  --status-ok:#34D399; --status-ok-text:#34D399;
+  --seat-working:#B3A9FF; --seat-idle:#8796A3; --seat-blocked:var(--status-risk);
+  --chart-1:#8B7CFF; --chart-line:#B3A9FF; --chart-area:rgba(139,124,255,.14); --chart-ideal:#8796A3; --chart-grid:rgba(255,255,255,.06); --chart-axis-text:#8796A3;
+  --meter-track:#1F2932; --meter-fill:#8B7CFF;
+  --shadow-xs:0 1px 1px rgba(0,0,0,.30);
+  --focus-ring:0 0 0 3px rgba(139,124,255,.55); --glow-primary:0 0 24px rgba(139,124,255,.40);
+  --pattern-dot-grid:none; --pattern-dot-grid-size:auto;
+  --stem:#F2F5F7; --primary:#8B7CFF; --on-accent:#101418;
+  --ground:var(--bg); --ink:var(--fg); --muted:var(--fg-2); --soft:var(--fg-3); --line:var(--border); --card:var(--panel);
+  --ok:var(--status-ok-text); --part:var(--status-risk-text); --no:var(--status-risk-text); --teal:var(--accent); --claret:var(--chart-line);
+}

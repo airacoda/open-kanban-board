@@ -1,11 +1,24 @@
 /* Board behaviour. No brand values here. */
 (function(){
-var root=document.documentElement,KEY='board-theme';
-function setTheme(t,save){root.setAttribute('data-theme',t);if(save){try{localStorage.setItem(KEY,t)}catch(e){}}
- document.querySelectorAll('[data-theme-btn]').forEach(function(b){var on=b.getAttribute('data-theme-btn')===t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')})}
+var root=document.documentElement,KEY='board-theme',LEGACY={dark:'midnight',light:'paper'};
+/* Themes: the <select data-theme-select> lists every installed theme (built by source/theme_ref.py). "auto" follows the device.
+   Order of choice: ?theme=<id> in the URL, then the viewer's saved pick, then the device setting. Unknown ids fall back to auto. */
+var pick=document.querySelector('[data-theme-select]');
+var DARK=(pick&&pick.getAttribute('data-default-dark'))||'midnight',LIGHT=(pick&&pick.getAttribute('data-default-light'))||'paper';
+var mq=window.matchMedia?matchMedia('(prefers-color-scheme: light)'):null;
+function known(t){if(!t)return null;t=LEGACY[t]||t;if(t==='auto')return t;if(!pick)return t;
+ for(var i=0;i<pick.options.length;i++){if(pick.options[i].value===t)return t}return null}
+function resolve(t){return t==='auto'?(mq&&mq.matches?LIGHT:DARK):t}
+var choice='auto';
+function setTheme(t,save){t=known(t)||'auto';choice=t;root.setAttribute('data-theme',resolve(t));
+ if(save){try{localStorage.setItem(KEY,t)}catch(e){}}
+ document.querySelectorAll('[data-theme-select]').forEach(function(x){x.value=t});
+ document.querySelectorAll('[data-theme-btn]').forEach(function(b){var on=known(b.getAttribute('data-theme-btn'))===t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')})}
 var saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
-var fromUrl=(location.search.match(/[?&]theme=(dark|light)/)||[])[1];
-setTheme(fromUrl||saved||(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'),false);
+var fromUrl=(location.search.match(/[?&]theme=([a-z0-9-]+)/)||[])[1];
+setTheme(known(fromUrl)||known(saved)||'auto',false);
+document.querySelectorAll('[data-theme-select]').forEach(function(x){x.addEventListener('change',function(){setTheme(x.value,true)})});
+if(mq&&mq.addEventListener)mq.addEventListener('change',function(){if(choice==='auto')setTheme('auto',false)});
 document.addEventListener('click',function(ev){
  var t=ev.target.closest('[data-theme-btn]');if(t){setTheme(t.getAttribute('data-theme-btn'),true);return}
  var fb=ev.target.closest('[data-filter]');if(fb){needs(fb.getAttribute('data-filter')==='need');return}

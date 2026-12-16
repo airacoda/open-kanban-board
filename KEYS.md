@@ -1,7 +1,7 @@
 # KEYS tile
 
 One tile for however many Claude keys the board's team uses. Brand excepted, every board builds it the same way.
-Reference code: `source/keys_ref.py` (numbers, tile, Keys page), `source/inbox.css` (layout). Sample: `design/questions-keys-sample.html`.
+Reference code: `source/keys_ref.py` (numbers, tile, Keys page), `source/inbox.css` (layout). Sample: `design/board-sample.html`.
 
 ## 1. Where it sits
 
@@ -16,7 +16,7 @@ In the summary tile row (the old "plan key" tile is replaced). Never one tile pe
 
 ## 3. Colour
 
-Red only when the pace will cross a ceiling **before the reset** and the owner must act (an "owner" ceiling: all stop, his call). Amber when it will cross a ceiling the system handles itself (seats move to another key, new work pauses), or when a key is already past one. Otherwise neutral. The brand colour is never a status.
+Red only when the pace will cross a ceiling **before the reset** and the owner must act (an "owner" ceiling: all stop, their call). Amber when it will cross a ceiling the system handles itself (seats move to another key, new work pauses), or when a key is already past one. Otherwise neutral. The brand colour is never a status.
 
 ## 4. Data (the board's own)
 

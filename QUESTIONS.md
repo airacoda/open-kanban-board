@@ -1,7 +1,7 @@
 # QUESTIONS inside initiatives (phase 1)
 
 Supersedes the stand-alone "Questions waiting on you" section of `STANDARD.md` section 6 for boards that have an initiatives row. The ranked initiative list becomes the owner's inbox. Brand excepted, every board builds it the same way.
-Reference code: `source/questions_ref.py` (records, order, grouping), `source/inbox_ref.py` (Do first box, rows, focus pages), `source/inbox.css` (layout, theme variables only), `source/board.js` (the "Needs me" filter). Sample page with invented data: `design/questions-keys-sample.html` (rebuild with `python3 -I source/make_sample_v12.py`).
+Reference code: `source/questions_ref.py` (records, order, grouping), `source/inbox_ref.py` (Do first box, rows, focus pages), `source/inbox.css` (layout, theme variables only), `source/board.js` (the "Needs me" filter). Sample page with invented data: `design/board-sample.html` (rebuild with `python3 -I source/build_sample_board.py`).
 
 ## 1. First screen, top to bottom
 

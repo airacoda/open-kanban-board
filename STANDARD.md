@@ -14,7 +14,7 @@ One page that shows how a team of AI agents is doing, read by one human owner. T
 4. **The brand colour is not a status.** Use it for primary actions, focus, "an agent is working" and magnitude charts. It never means good or bad.
 5. **Calm and dense.** No emoji, no exclamation marks, no em or en dashes in copy.
 
-Every colour, size and radius is a CSS variable in the theme layer (`source/theme-sample.css` is the example). Use the variables; do not hard-code new values.
+Every colour, size and radius is a CSS variable set by a theme in `source/themes/` (see `docs/THEMING.md`). Use the variables; do not hard-code new values.
 
 ## 3. Layouts and breakpoints
 

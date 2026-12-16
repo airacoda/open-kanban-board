@@ -153,7 +153,7 @@ def focus_keys(Ks, tz, kit):
 
 
 def inbox(D, kit, collect):
-    """-> html for Do first, the ranked inbox and every focus page. D: render_v2's data with D['initiatives'] and D['keys']."""
+    """-> html for Do first, the ranked inbox and every focus page. D: the board's data with D['initiatives'] and D['keys']."""
     now, tz, e = D["now"], D["tz"], kit["e"]
     R = D.get("initiatives")
     inis = R["inis"] if R else []

@@ -1,11 +1,12 @@
 #!/usr/bin/python3 -I
-"""Builds design/initiatives-row-mockup-sample.html: the INITIATIVES row with invented sample data (a fictional company).
-Run: python3 -I source/make_sample.py"""
+"""Builds design/initiatives-sample.html: the INITIATIVES row with invented sample data (a fictional company).
+Run: python3 -I source/build_sample_initiatives.py"""
 import html, os, sys
 from datetime import datetime, timedelta, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import initiatives_ref as IR
+import theme_ref as THEME
 
 tz = timezone(timedelta(hours=-4))
 now = datetime(2026, 12, 16, 12, 0, tzinfo=tz)
@@ -54,14 +55,15 @@ R = {"inis": [
    "human": [{"title": "Customer quote from a friendly security lead", "note": "Owner action. Not counted."}, {"title": "Sign the first design partner", "note": "Owner action. Not counted."}]}
 
 row, sec = IR.render_row(R, now, tz, kit)
-css = "\n".join(open(os.path.join(HERE, f)).read() for f in ("theme-sample.css", "board.css", "initiatives.css"))
+css = THEME.css() + "\n" + "\n".join(open(os.path.join(HERE, f)).read() for f in ("board.css", "initiatives.css"))
 js = open(os.path.join(HERE, "board.js")).read()
-page = (f'<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex">'
-        f'<title>Open Kanban board: initiatives row, sample data</title><style>{css}</style></head><body><div class="page">'
+page = (f'<!doctype html><html lang="en" data-theme="midnight"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex">'
+        f'<title>Open Kanban board: initiatives row, sample data</title><style>{css}</style></head><body>'
+        f'<div class="topbar"><span class="nm">Acme board</span>{THEME.switcher()}</div><div class="page">'
         f'<header class="top"><div class="lock"><div><div class="eb">Sample team board</div><div class="nm">Acme (sample data)</div></div></div>'
-        f'<div class="meta"><span class="rt mono">Read 12:00 AST</span><div class="seg"><button class="btn" data-theme-btn="dark">Dark</button><button class="btn" data-theme-btn="light">Light</button></div></div></header>'
+        f'<div class="meta"><span class="rt mono">Read 12:00 AST</span>{THEME.switcher()}</div></header>'
         f'<p class="caption">All names and numbers on this page are invented sample data. The initiatives row sits above the other tiles and widgets.</p>'
         f'{row}<div class="label-d">Details</div><div class="acc">{sec}</div></div><script>{js}</script></body></html>')
-out = os.path.join(HERE, "..", "design", "initiatives-row-mockup-sample.html")
+out = os.path.join(HERE, "..", "design", "initiatives-sample.html")
 open(out, "w").write(page)
 print("wrote", os.path.normpath(out), len(page))

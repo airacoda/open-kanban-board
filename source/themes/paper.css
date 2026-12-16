@@ -1,0 +1,22 @@
+/* theme: paper | Paper | light */
+/* Plain light theme, the default when the device prefers light. Red = owner needed now, amber = at risk, teal dot = ok. The accent is never a status. */
+:root[data-theme="paper"]{
+  color-scheme:light;
+  --bg:#F1F6FA; --bg-2:#E3ECF4; --panel:#FFFFFF; --panel-2:#EAF1F7; --input:#FFFFFF;
+  --fg:#06283D; --fg-2:#47607A; --fg-3:#5D7690;
+  --hairline:rgba(6,40,61,.12); --border:#C6D6E4; --border-strong:#A9BFD1;
+  --accent:#1363DF; --accent-text:#0F4FB8; --accent-soft:rgba(19,99,223,.09); --accent-border:rgba(19,99,223,.35); --accent-glow:rgba(19,99,223,.20);
+  --status-now:#DC2626; --status-now-text:#B91C1C; --status-now-soft:#FEF2F2; --status-now-border:#FCA5A5;
+  --status-risk:#D97706; --status-risk-text:#92400E; --status-risk-soft:#FFFBEB; --status-risk-border:#FCD34D;
+  --status-neutral:#47607A; --status-neutral-text:#47607A; --status-neutral-soft:#EAF1F7; --status-neutral-border:#C6D6E4;
+  --status-ok:#0FA9A3; --status-ok-text:#0B7F7B;
+  --seat-working:#1363DF; --seat-idle:#8FA6BC; --seat-blocked:var(--status-risk);
+  --chart-1:#1363DF; --chart-line:#1363DF; --chart-area:rgba(19,99,223,.10); --chart-ideal:#8FA6BC; --chart-grid:rgba(6,40,61,.06); --chart-axis-text:#5D7690;
+  --meter-track:#E3ECF4; --meter-fill:#1363DF;
+  --shadow-xs:0 1px 1px rgba(6,40,61,.04);
+  --focus-ring:0 0 0 3px rgba(19,99,223,.40); --glow-primary:none;
+  --pattern-dot-grid:radial-gradient(rgba(19,99,223,.05) 1px,transparent 1px);
+  --stem:#06283D; --primary:#1363DF; --on-accent:#FFFFFF;
+  --ground:var(--bg); --ink:var(--fg); --muted:var(--fg-2); --soft:var(--fg-3); --line:var(--border); --card:var(--panel);
+  --ok:var(--status-ok-text); --part:var(--status-risk-text); --no:var(--status-risk-text); --teal:var(--accent); --claret:var(--chart-line);
+}
